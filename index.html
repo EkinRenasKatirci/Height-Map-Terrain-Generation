@@ -1,0 +1,107 @@
+<!-- index.html (FULL) -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CS405 Project 3 - Height Map Terrain</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="ui">
+
+    <!-- Mode -->
+    <div class="row">
+      <label>Mode</label>
+      <select id="modeSelect">
+        <option value="procedural">procedural</option>
+        <option value="upload">upload</option>
+      </select>
+    </div>
+
+    <!-- COMMON -->
+    <div class="sectionTitle">Common</div>
+
+    <div id="commonPanel">
+      <div class="row grid">
+        <label>Resolution</label>
+        <!-- 0..4 maps to 32,64,128,256,512 -->
+        <input id="resInput" type="range" min="0" max="4" step="1" value="2" />
+        <span id="resVal">128</span>
+      </div>
+
+      <div class="row grid">
+        <label>Height Scale</label>
+        <input id="heightScale" type="range" min="1" max="80" step="1" value="25" />
+        <span id="heightScaleVal">25</span>
+      </div>
+
+      <div class="row grid">
+        <label>Height Gamma</label>
+        <input id="heightGamma" type="range" min="0.20" max="2.50" step="0.01" value="1.00" />
+        <span id="heightGammaVal">1.00</span>
+      </div>
+
+      <div class="row grid">
+        <label>Contrast</label>
+        <input id="contrast" type="range" min="0.50" max="2.00" step="0.01" value="1.00" />
+        <span id="contrastVal">1.00</span>
+      </div>
+    </div>
+
+    <!-- PROCEDURAL PANEL -->
+    <div id="proceduralPanel">
+      <div class="sectionTitle">Procedural</div>
+
+      <div class="row">
+        <button id="regenBtn" type="button">Generate New Terrain</button>
+      </div>
+
+      <div class="row grid">
+        <label>Noise Scale</label>
+        <input id="noiseScale" type="range" min="1" max="200" step="1" value="60" />
+        <span id="noiseScaleVal">60</span>
+      </div>
+
+      <div class="row grid">
+        <label>Octaves</label>
+        <input id="octaves" type="number" min="1" max="10" step="1" value="6" />
+      </div>
+
+      <div class="row grid">
+        <label>Persistence</label>
+        <input id="persistence" type="range" min="0" max="100" step="1" value="52" />
+        <span id="persistenceVal">0.52</span>
+      </div>
+
+      <div class="row grid">
+        <label>Lacunarity</label>
+        <input id="lacunarity" type="range" min="100" max="400" step="1" value="220" />
+        <span id="lacunarityVal">2.20</span>
+      </div>
+    </div>
+
+    <!-- UPLOAD PANEL -->
+    <div id="uploadPanel" hidden>
+      <div class="sectionTitle">Upload</div>
+
+      <div class="row">
+        <label>Upload Image</label>
+        <input id="fileInput" type="file" accept="image/*" />
+      </div>
+
+      <div class="row">
+        <button id="clearUploadBtn" type="button" disabled>Clear Uploaded Image</button>
+      </div>
+    </div>
+
+    <div class="hint">Drag: rotate • Wheel: zoom</div>
+  </div>
+
+  <canvas id="c"></canvas>
+
+  <!-- glMatrix -->
+  <script src="https://cdn.jsdelivr.net/npm/gl-matrix@3.4.3/gl-matrix-min.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
